@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-iron-black: #0a0a0a;
-  --color-steel: #1a1a1a;
-  --color-steel-light: #2a2a2a;
-  --color-steel-lighter: #3a3a3a;
-  --color-chrome: #c0c0c0;
-  --color-rust: #c0392b;
-  --color-rust-dark: #922b21;
-  --color-fire: #e74c3c;
-  --color-amber: #f39c12;
-  --color-smoke: #7f8c8d;
+  --color-carbon: #3a3a3a;
+  --color-carbon-light: #555555;
+  --color-carbon-lighter: #6e6e6e;
+  --color-carbon-dark: #2a2a2a;
+  --color-carbon-darker: #1a1a1a;
+  --color-surface: #eae7e2;
+  --color-surface-light: #f5f3f0;
+  --color-surface-warm: #ddd9d3;
+  --color-card: #ffffff;
+  --color-border-light: #c8c4be;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5a5a5a;
+  --color-text-muted: #8a8a8a;
+  --color-accent-silver: #b0b0b0;
   --font-heading: 'Oswald', sans-serif;
   --font-body: 'Roboto Condensed', sans-serif;
 }
@@ -21,8 +25,8 @@
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-iron-black);
-  color: #e0e0e0;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   min-height: 100vh;
 }
 
@@ -32,26 +36,65 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
 }
 
+/* Carbon fiber pattern */
+.carbon-pattern {
+  background-color: #2a2a2a;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(255,255,255,0.03) 5px,
+      rgba(255,255,255,0.03) 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(0,0,0,0.05) 5px,
+      rgba(0,0,0,0.05) 10px
+    );
+}
+
+.carbon-pattern-light {
+  background-color: #3a3a3a;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 4px,
+      rgba(255,255,255,0.04) 4px,
+      rgba(255,255,255,0.04) 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      rgba(0,0,0,0.06) 4px,
+      rgba(0,0,0,0.06) 8px
+    );
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #eae7e2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c0392b;
+  background: #3a3a3a;
   border-radius: 0;
 }
 
 /* Animations */
-@keyframes pulse-red {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(192, 57, 43, 0); }
+@keyframes pulse-carbon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(58, 58, 58, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(58, 58, 58, 0); }
 }
 
 .btn-pulse {
-  animation: pulse-red 2s infinite;
+  animation: pulse-carbon 2s infinite;
 }
 
 @keyframes slide-in {
@@ -70,4 +113,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .fade-up {
   animation: fade-up 0.4s ease-out;
+}
+
+/* Steel texture for cards */
+.steel-texture {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f7f5 50%, #f0efec 100%);
 }
